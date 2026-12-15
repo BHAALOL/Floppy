@@ -8,6 +8,7 @@ from app import (
     floppy_identity_views,
     game_group_views,
     history_views,
+    manual_youtube_views,
     media_details_views,
     progress_views,
     review_views,
@@ -86,6 +87,7 @@ urlpatterns = [
     path("tags", views.tag_index, name="tag_index"),
     path("tags/<int:tag_id>/people", views.tag_people, name="tag_people"),
     path("search", views.media_search, name="search"),
+    path("videos/add-youtube/", manual_youtube_views.add_video, name="manual_youtube_add"),
     path(
         "search/suggestions",
         views.search_suggestions,

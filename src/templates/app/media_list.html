@@ -12,6 +12,14 @@
 {% block alphabet_filter %}{% alphabet_filter "filter-form" %}{% endblock alphabet_filter %}
 
 {% block content %}
+  {% if media_type == 'video' %}
+  <div class="mb-4">
+    <a href="{% url 'manual_youtube_add' %}" hx-boost="false"
+       class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
+      {% translate "Add YouTube video" %}
+    </a>
+  </div>
+  {% endif %}
   <div class="alphabet-surface" data-page-slot-scope>
   {% include "app/components/filter_toolbar_scripts.html" %}
 
