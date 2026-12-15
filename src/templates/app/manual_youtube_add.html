@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Add YouTube video - Floppy" %}{% endblock title %}
+
+{% block content %}
+  <div class="max-w-xl mx-auto">
+    <h1 class="text-3xl font-bold mb-4">{% translate "Add YouTube video" %}</h1>
+    <p class="mb-6 text-[var(--color-text-secondary)]">
+      {% translate "Paste a single public YouTube video URL. No Google account or history sync is needed." %}
+    </p>
+    <form method="post" hx-boost="false" class="space-y-4">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="space-y-1">
+          <label for="{{ field.id_for_label }}" class="block font-medium">{{ field.label }}</label>
+          <div class="[&>input]:w-full [&>select]:w-full [&>input]:rounded-md [&>select]:rounded-md [&>input]:border [&>select]:border [&>input]:p-2 [&>select]:p-2 [&>input]:bg-[var(--color-surface)] [&>select]:bg-[var(--color-surface)]">
+            {{ field }}
+          </div>
+          {% if field.help_text %}<p class="text-sm text-[var(--color-text-secondary)]">{{ field.help_text }}</p>{% endif %}
+          {% if field.errors %}<div class="text-sm text-red-500" role="alert">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <div class="flex flex-wrap gap-3">
+        <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
+          {% translate "Add video" %}
+        </button>
+        <a href="{% url 'medialist' 'video' %}" class="px-4 py-2 rounded-md bg-[var(--color-surface)]">
+          {% translate "Cancel" %}
+        </a>
+      </div>
+    </form>
+  </div>
+{% endblock content %}

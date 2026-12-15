@@ -9,6 +9,12 @@
 {% endblock title %}
 
 {% block content %}
+  <div class="mb-4">
+    <a href="{% url 'manual_youtube_add' %}" hx-boost="false"
+       class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
+      {% translate "Add YouTube video" %}
+    </a>
+  </div>
   {% search_results_react as search_results %}
   {{ search_results.props|json_script:search_results.id }}
   <div data-search-results-root data-props-id="{{ search_results.id }}">
